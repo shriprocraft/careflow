@@ -1,0 +1,12 @@
+[Unit]
+Description=Back up the Careflow PostgreSQL database
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=careflow-backup
+EnvironmentFile=/etc/careflow/backup.env
+ExecStart=/opt/careflow/ops/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
