@@ -1,0 +1,731 @@
+@media (max-height: 815px) and (min-width: 1051px) {
+  .rail nav {
+    gap: 9px;
+  }
+  .rail-logo {
+    margin-bottom: 22px;
+  }
+  .welcome {
+    min-height: 180px;
+    padding: 20px 25px;
+  }
+  .welcome h2 {
+    margin: 9px 0 4px;
+  }
+  .welcome p {
+    margin-bottom: 14px;
+  }
+  .metric {
+    min-height: 71px;
+    padding: 11px 16px;
+  }
+  .slot {
+    min-height: 138px;
+    padding: 16px;
+  }
+  .slot-footer {
+    margin-top: 11px;
+  }
+  .activity {
+    min-height: 194px;
+    padding-top: 16px;
+  }
+  .primary,
+  .summary {
+    gap: 19px;
+  }
+  .summary {
+    padding: 19px;
+  }
+  .quick {
+    padding: 15px 19px;
+  }
+  .quick button {
+    min-height: 37px;
+  }
+  .block-title {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 1150px) {
+  .app-shell {
+    --pad: 18px;
+    --gap: 18px;
+  }
+  .page-name a {
+    display: none;
+  }
+  .profile-copy {
+    max-width: 134px;
+  }
+  .welcome > div {
+    width: 69%;
+  }
+  .welcome .clinician {
+    width: 34%;
+    right: 1%;
+  }
+  .slot {
+    padding: 15px;
+    border-radius: 17px;
+  }
+  .slot-top {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .slot-footer {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .metrics {
+    gap: 15px;
+  }
+  .metric {
+    padding: 12px;
+    gap: 11px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .filters {
+    flex-basis: 490px;
+  }
+  th,
+  td {
+    font-size: 13px;
+  }
+  .filters .filter-search {
+    max-width: 100%;
+  }
+}
+@media (max-width: 1020px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 22px;
+  }
+  .primary,
+  .summary {
+    gap: 22px;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .metrics {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .metric > svg {
+    display: none;
+  }
+  .metric small {
+    font-size: 12px;
+  }
+  .metric strong {
+    font-size: 22px;
+  }
+  .metric > span {
+    width: 38px;
+    border-radius: 10px;
+  }
+  .doctors,
+  .upcoming {
+    align-self: center;
+  }
+  .welcome .clinician {
+    width: 39%;
+  }
+  .welcome > div {
+    width: 63%;
+  }
+  .welcome h2 {
+    font-size: 30px;
+  }
+  .welcome {
+    padding: 28px;
+  }
+  .slot {
+    padding: 20px;
+    min-height: 158px;
+  }
+  .slot strong {
+    font-size: 18px;
+  }
+  .activity {
+    min-height: 235px;
+  }
+  .history-link {
+    align-self: start;
+  }
+  .quick {
+    padding: 18px;
+  }
+  .quick button {
+    min-height: 39px;
+  }
+  .page-name {
+    margin-right: auto;
+  }
+  .profile-copy {
+    display: none;
+  }
+  .search {
+    width: 215px;
+    margin-right: 0;
+  }
+  .rail {
+    width: 70px;
+  }
+  .person {
+    min-width: 120px;
+  }
+  .directory {
+    padding: 14px;
+  }
+  .directory table {
+    min-width: 700px;
+  }
+  .login-frame {
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 570px;
+  }
+  .intro h1 {
+    font-size: 40px;
+  }
+  .intro {
+    padding: 28px;
+  }
+  .signin {
+    padding: 30px;
+  }
+}
+@media (max-width: 790px) {
+  .rail {
+    display: none;
+  }
+  .mobile-menu {
+    display: flex;
+    margin-left: -7px;
+  }
+  .app-shell {
+    padding: 14px 20px 24px;
+  }
+  header {
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+  .profile {
+    gap: 7px;
+    padding-left: 9px;
+  }
+  .page-name h1 {
+    font-size: 20px;
+  }
+  .metric > span {
+    width: 34px;
+  }
+  .metric > span svg {
+    width: 18px;
+  }
+  .metric {
+    gap: 10px;
+  }
+  .metrics {
+    gap: 10px;
+  }
+  .summary {
+    gap: 15px;
+  }
+  .intro-copy {
+    margin-top: 30px;
+  }
+  .login-shell {
+    padding: 12px;
+  }
+  .login-frame {
+    display: block;
+    max-width: 470px;
+    min-height: 0;
+    padding: 12px;
+    border-radius: 25px;
+  }
+  .intro {
+    padding: 20px 23px;
+    height: 118px;
+    border-radius: 16px;
+    justify-content: center;
+  }
+  .intro-copy {
+    display: none;
+  }
+  .intro .clinician {
+    position: absolute;
+    right: 12px;
+    bottom: 1px;
+    width: 138px;
+    height: 114px;
+    margin: 0;
+  }
+  .signin {
+    padding: 26px 16px;
+  }
+  .signin h2 {
+    font-size: 29px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .brand > span {
+    width: 39px;
+    height: 39px;
+  }
+  .credentials {
+    margin-top: 17px;
+    padding-top: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .search {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border-radius: 50%;
+  }
+  .search kbd,
+  .profile > svg {
+    display: none;
+  }
+  .slot {
+    padding: 14px;
+  }
+  .slot strong {
+    font-size: 16px;
+  }
+  .summary {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 22px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+  .metric {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    border-radius: 12px;
+    padding: 11px;
+  }
+  .metric small {
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .metric strong {
+    margin-top: 2px;
+    font-size: 23px;
+  }
+  .metric > span {
+    width: 33px;
+  }
+  .metric > span svg {
+    height: 18px;
+  }
+  .doctors {
+    padding: 0 3px;
+  }
+  .quick button {
+    min-height: 46px;
+  }
+  .welcome {
+    padding: 22px;
+  }
+  .welcome h2 {
+    font-size: 25px;
+  }
+  .welcome .clinician {
+    width: 38%;
+    bottom: 9%;
+  }
+  .plot-point small {
+    font-size: 10px;
+  }
+  .filters {
+    gap: 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-width: 0;
+  }
+  .filters .filter-search {
+    grid-column: 1/-1;
+  }
+  .filters input[type="date"],
+  .filters select {
+    width: 100%;
+    max-width: none;
+  }
+  .toolbar > button {
+    width: 100%;
+  }
+  .toolbar {
+    gap: 11px;
+    margin-bottom: 12px;
+  }
+  .directory table,
+  .directory thead,
+  .directory tbody,
+  .directory tr,
+  .directory td {
+    display: block;
+    min-width: 0;
+    max-width: none;
+  }
+  .table-wrap {
+    background: transparent;
+    overflow: visible;
+  }
+  .directory thead {
+    height: auto;
+    margin: 15px 0;
+  }
+  .directory thead tr {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .directory th {
+    padding: 0;
+    font-size: 12px;
+  }
+  .directory th:not(:has(button)) {
+    display: none;
+  }
+  .directory th button {
+    gap: 4px;
+    border: 1px solid var(--line);
+    padding: 6px 9px;
+    background: white;
+    border-radius: 12px;
+  }
+  .directory tbody tr {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .directory td {
+    padding: 6px 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: right;
+    flex-wrap: wrap;
+  }
+  .directory td[data-label]::before {
+    content: attr(data-label);
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .directory .person {
+    min-width: 0;
+    text-align: left;
+    max-width: 76%;
+  }
+  .directory td:last-child {
+    justify-content: flex-end;
+    padding-bottom: 0;
+  }
+  .directory td:last-child button {
+    width: 100%;
+  }
+  .directory td small {
+    margin: 0;
+  }
+  .directory th button svg {
+    width: 12px;
+    height: 12px;
+  }
+  .visit-list button {
+    gap: 9px;
+  }
+  .visit-list button > span:first-child {
+    width: 82px;
+  }
+  .visit-list .status {
+    font-size: 11px;
+  }
+  .dialog {
+    padding: 21px;
+  }
+}
+@media (max-width: 550px) {
+  .app-shell {
+    padding: 12px 14px 20px;
+  }
+  header {
+    gap: 2px;
+    min-height: 43px;
+  }
+  .page-name h1 {
+    font-size: 18px;
+  }
+  .page-name {
+    margin-left: 4px;
+  }
+  .profile {
+    border: none;
+    padding-left: 5px;
+  }
+  .profile .avatar {
+    max-width: 35px;
+    max-height: 35px;
+  }
+  .welcome {
+    min-height: 214px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+  .welcome > div {
+    width: 67%;
+  }
+  .date {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .welcome .clinician {
+    width: 39%;
+    bottom: 9%;
+    right: 0;
+  }
+  .welcome p {
+    margin-bottom: 14px;
+    max-width: 205px;
+  }
+  .welcome button {
+    height: 39px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .welcome h2 {
+    font-size: 23px;
+    margin-top: 11px;
+  }
+  .slots {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #ddd transparent;
+    padding-bottom: 6px;
+  }
+  .slot {
+    flex: 0 0 45%;
+    min-height: 144px;
+    scroll-snap-align: start;
+    padding: 15px;
+  }
+  .slot small {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  .slot-footer {
+    font-size: 11px;
+  }
+  .slot-top,
+  .slot-footer {
+    margin-top: auto;
+  }
+  .slot-footer {
+    padding-top: 12px;
+  }
+  .slot-top {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  .slot-top svg:last-child {
+    width: 15px;
+  }
+  .block-title {
+    margin-bottom: 12px;
+  }
+  .block-title > button {
+    font-size: 12px;
+  }
+  .activity {
+    min-height: 206px;
+    padding: 16px 16px 32px;
+  }
+  .activity h2 {
+    font-size: 16px;
+  }
+  .segment button {
+    font-size: 11px;
+    padding: 6px 7px;
+  }
+  .segment {
+    flex: none;
+  }
+  .plot {
+    min-height: 112px;
+  }
+  .primary,
+  .dashboard {
+    gap: 19px;
+  }
+  .today-list {
+    padding: 16px;
+  }
+  .today-list .visit-list button {
+    font-size: 13px;
+    padding: 12px 0;
+  }
+  .visit-list button > span:first-child {
+    width: 73px;
+  }
+  .visit-list .status {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+  .today-list .visit-list svg {
+    display: none;
+  }
+  .visit-list button > div {
+    min-width: 0;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .fields input:not([type="checkbox"]),
+  .fields textarea,
+  .fields select,
+  .icon-input input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+  dl {
+    gap: 13px 17px;
+  }
+  .dialog-top h2 {
+    font-size: 21px;
+  }
+  .dialog {
+    padding: 19px;
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 18px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .memberships {
+    grid-template-columns: 1fr;
+  }
+  .visit-head {
+    padding: 12px;
+    gap: 5px;
+  }
+  .visit-head > div {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .visit-head .status {
+    font-size: 11px;
+  }
+  .chosen {
+    padding: 11px;
+    gap: 9px;
+  }
+  .chosen b,
+  .options b {
+    font-size: 14px;
+  }
+  .intro {
+    height: 110px;
+    padding: 16px;
+  }
+  .intro .clinician {
+    width: 115px;
+    right: 2px;
+  }
+  .signin {
+    padding: 22px 10px;
+  }
+  .signin form > p {
+    margin-bottom: 19px;
+  }
+}
+@media (max-width: 380px) {
+  .profile {
+    padding-left: 0;
+  }
+  .page-name h1 {
+    font-size: 16px;
+  }
+  .page-name {
+    max-width: 145px;
+  }
+  .slot {
+    flex-basis: 58%;
+  }
+  .segment button {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .metric {
+    padding: 9px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .welcome .clinician {
+    width: 35%;
+  }
+  .welcome h2 {
+    font-size: 21px;
+  }
+  .welcome {
+    padding: 17px;
+  }
+  .activity h2 {
+    font-size: 15px;
+  }
+  .visit-head svg {
+    display: none;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .intro .clinician {
+    width: 98px;
+  }
+  .today-list .visit-list .status::before {
+    display: none;
+  }
+  .today-list .visit-list span:first-child {
+    width: 68px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

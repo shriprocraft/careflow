@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*
+.git
+src/generated
+*.log
+*.dump
+backups
+*.tsbuildinfo
+next-env.d.ts
+test-results
+playwright-report

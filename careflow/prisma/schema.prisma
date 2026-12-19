@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  DOCTOR
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum Notice {
+  ASSIGNED
+  UPDATED
+  TRANSFERRED
+  CANCELLED
+}
+
+model User {
+  id            String                @id @default(uuid()) @db.Uuid
+  name          String
+  email         String                @unique
+  passwordHash  String
+  role          Role
+  isActive      Boolean               @default(true)
+  doctor        Doctor?
+  sessions      Session[]
+  transfers     AppointmentTransfer[]
+  notifications Notification[]
+  events        AuditLog[]
+  createdAt     DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime              @updatedAt @db.Timestamptz(3)
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  tokenHash String   @unique
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  lastSeen  DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model LoginLimit {
+  key      String   @id
+  count    Int
+  resetsAt DateTime @db.Timestamptz(3)
+
+  @@index([resetsAt])
+}
+
+model Branch {
+  id           String                @id @default(uuid()) @db.Uuid
+  name         String                @unique
+  address      String
+  phone        String
+  timezone     String                @default("Asia/Kolkata")
+  isActive     Boolean               @default(true)
+  assignments  DoctorBranch[]
+  appointments Appointment[]
+  transfers    AppointmentTransfer[]
+  createdAt    DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime              @updatedAt @db.Timestamptz(3)
+}
+
+model Doctor {
+  id                 String                @id @default(uuid()) @db.Uuid
+  userId             String                @unique @db.Uuid
+  user               User                  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  registrationNumber String                @unique
+  specialization     String
+  isActive           Boolean               @default(true)
+  assignments        DoctorBranch[]
+  appointments       Appointment[]
+  sent               AppointmentTransfer[] @relation("from")
+  received           AppointmentTransfer[] @relation("to")
+  createdAt          DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime              @updatedAt @db.Timestamptz(3)
+}
+
+model DoctorBranch {
+  id        String        @id @default(uuid()) @db.Uuid
+  doctorId  String        @db.Uuid
+  branchId  String        @db.Uuid
+  doctor    Doctor        @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  branch    Branch        @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  isActive  Boolean       @default(true)
+  visits    Appointment[]
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@unique([doctorId, branchId])
+  @@index([branchId, isActive])
+}
+
+model Patient {
+  id            String        @id @default(uuid()) @db.Uuid
+  patientNumber String        @unique @default(dbgenerated("('PT-'::text || nextval('patient_no'::regclass)::text)"))
+  fullName      String
+  dateOfBirth   DateTime      @db.Date
+  gender        String
+  phone         String
+  address       String
+  appointments  Appointment[]
+  createdAt     DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([phone])
+  @@index([fullName])
+}
+
+model Appointment {
+  id            String                @id @default(uuid()) @db.Uuid
+  doctorId      String                @db.Uuid
+  branchId      String                @db.Uuid
+  patientId     String                @db.Uuid
+  doctor        Doctor                @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  branch        Branch                @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  assignment    DoctorBranch          @relation(fields: [doctorId, branchId], references: [doctorId, branchId], onDelete: Restrict)
+  patient       Patient               @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  startsAt      DateTime              @db.Timestamptz(3)
+  endsAt        DateTime              @db.Timestamptz(3)
+  status        AppointmentStatus     @default(SCHEDULED)
+  notes         String?
+  revision      Int                   @default(1)
+  transfers     AppointmentTransfer[]
+  notifications Notification[]
+  createdAt     DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime              @updatedAt @db.Timestamptz(3)
+
+  @@index([doctorId, startsAt])
+  @@index([branchId, startsAt])
+  @@index([patientId, startsAt])
+  @@index([status, startsAt])
+}
+
+model AppointmentTransfer {
+  id                String      @id @default(uuid()) @db.Uuid
+  appointmentId     String      @db.Uuid
+  branchId          String      @db.Uuid
+  branch            Branch      @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  fromDoctorId      String      @db.Uuid
+  toDoctorId        String      @db.Uuid
+  initiatedByUserId String      @db.Uuid
+  appointment       Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  fromDoctor        Doctor      @relation("from", fields: [fromDoctorId], references: [id], onDelete: Restrict)
+  toDoctor          Doctor      @relation("to", fields: [toDoctorId], references: [id], onDelete: Restrict)
+  initiatedBy       User        @relation(fields: [initiatedByUserId], references: [id], onDelete: Restrict)
+  reason            String?
+  transferredAt     DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([appointmentId, transferredAt])
+  @@index([toDoctorId, transferredAt])
+  @@index([fromDoctorId, transferredAt])
+}
+
+model Notification {
+  id              String      @id @default(uuid()) @db.Uuid
+  recipientUserId String      @db.Uuid
+  recipient       User        @relation(fields: [recipientUserId], references: [id], onDelete: Restrict)
+  type            Notice
+  title           String
+  message         String
+  appointmentId   String      @db.Uuid
+  appointment     Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  readAt          DateTime?   @db.Timestamptz(3)
+  createdAt       DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([recipientUserId, readAt, createdAt])
+  @@index([appointmentId])
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  actorUserId   String   @db.Uuid
+  actor         User     @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  action        String
+  entityType    String
+  entityId      String   @db.Uuid
+  changeSummary String
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([entityType, entityId])
+}
