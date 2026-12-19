@@ -9,12 +9,26 @@ export class RequestError extends Error {
     super(message);
   }
 }
+let demo = false;
+export function enableDemo() {
+  demo = true;
+}
 export async function api<T = unknown>(
   path: string,
   method = "GET",
   body?: object,
   signal?: AbortSignal,
 ): Promise<T> {
+  if (demo) {
+    const { demoApi } = await import("./demo-api");
+    try {
+      return (await demoApi(path, method, body || {})) as T;
+    } catch (error) {
+      if (error instanceof RequestError && error.code === 401 && !path.startsWith("auth/"))
+        window.location.replace("/");
+      throw error;
+    }
+  }
   const response = await fetch("/api/" + path, {
     method,
     signal,
@@ -75,6 +89,10 @@ export function useRefresh() {
   const invalidate = useCallback(() => bump((x) => x + 1), []);
   const [connected, change] = useState(false);
   useEffect(() => {
+    if (demo) {
+      window.addEventListener("focus", invalidate);
+      return () => window.removeEventListener("focus", invalidate);
+    }
     let done = false,
       ws: WebSocket,
       delay = 800,

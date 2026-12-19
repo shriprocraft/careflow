@@ -93,7 +93,7 @@ export function Login({ demo }: { demo: boolean }) {
             </Button>
             {demo && (
               <aside className="credentials">
-                <strong>Local demo</strong>
+                <strong>Demo</strong>
                 <p>Choose an account to fill in the form. All records are fictional.</p>
                 <div className="flex flex-wrap gap-1.5">
                   {[

@@ -42,6 +42,10 @@ The shared local demo password is `Careflow-Demo-27`. The login shortcuts fill t
 - Scheduled, completed, cancelled and no-show are the four appointment states. Transfers are separate, append-only records. Dashboard appointment totals and the single activity chart omit cancellations.
 - The visual reference supplies the black navigation rail, white surfaces, illustrated welcome panel, three appointment cards, line chart and right column. Demo portraits are illustrative. Live accounts use initials.
 
+## UI demo without a database (Vercel)
+
+Deploy the repository to Vercel without setting any environment variables. When `DATABASE_URL` is absent the app runs as a UI demo: sample data is kept in each visitor's browser (localStorage), is not shared between devices and resets daily. The demo accounts and password above work there. Do not enter real patient data.
+
 ## Build and verify
 
 ```sh
